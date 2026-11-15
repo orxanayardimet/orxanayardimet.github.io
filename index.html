@@ -1,6 +1,41 @@
 <!DOCTYPE html>
 <html lang="az">
 <head>
+<script>
+/* EXPIRY LOCK — paid-until gate. To extend hosting: change the date below (end of that day, Asia/Baku), commit, push. */
+(function () {
+  var PAID_UNTIL = new Date("2026-11-15T23:59:59+04:00"); // <-- change this date to extend
+  window.PAID_UNTIL = PAID_UNTIL;
+  if (Date.now() <= PAID_UNTIL.getTime()) return;
+
+  var M = {
+    az: 'Sayt müvəqqəti olaraq əlçatan deyil.',
+    tr: 'Site geçici olarak erişilemiyor.',
+    ru: 'Сайт временно недоступен.',
+    en: 'The site is temporarily unavailable.'
+  };
+  var lang = 'az';
+  try { lang = localStorage.getItem('orxan_lang') || 'az'; } catch (e) {}
+  if (!M[lang]) lang = 'az';
+
+  function render() {
+    document.documentElement.lang = lang;
+    document.documentElement.innerHTML =
+      '<head><meta charset="UTF-8">' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1.0">' +
+      '<meta name="robots" content="noindex">' +
+      '<title>' + M[lang] + '</title></head>' +
+      '<body id="expired" style="margin:0;min-height:100vh;box-sizing:border-box;padding:24px;display:flex;align-items:center;justify-content:center;text-align:center;background:#F5F7FA;color:#2B2420;font:500 1.25rem/1.5 system-ui,-apple-system,Roboto,sans-serif">' +
+      '<p style="margin:0;max-width:30em">' + M[lang] + '</p></body>';
+  }
+
+  try { window.stop(); } catch (e) {}
+  render();
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!document.getElementById('expired')) render();
+  });
+})();
+</script>
 <script>document.documentElement.classList.add('js');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -318,6 +353,31 @@ h1, h2, h3, h4 {
   .hero-eyebrow { font-size: 0.65rem; }
   .hero-actions { margin-top: 1.75rem; flex-direction: column; align-items: stretch; width: 100%; max-width: 360px; gap: 0.625rem; }
   .hero-btn { min-height: 52px; font-size: 0.9375rem; }
+}
+
+/* ─── PAID-DAYS CHIP (billing marker, neutral on purpose) ─── */
+.hero > .paid-days {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 3;
+  min-width: 2rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.85);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 2px 10px rgba(43,36,32,0.10);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.hero > .paid-days[hidden] { display: none; }
+.paid-days.is-warn { color: #C0392B; }
+@media (max-width: 768px) {
+  .hero > .paid-days { top: 0.5rem; right: 0.5rem; }
 }
 
 /* ─── PORTRAIT — tilted photo card with floating caption ─── */
@@ -1056,6 +1116,7 @@ h1, h2, h3, h4 {
 
 <!-- HERO with vignette + verified pill + date badge -->
 <section class="hero">
+  <div class="paid-days" id="paidDays" role="img" hidden><span id="paidDaysNum"></span></div>
   <div class="hero-inner">
     <div class="hero-eyebrow" data-i18n="heroEyebrow">ORXAN MURADOV</div>
     <h1 data-i18n-html="heroTitle">Hələ dünyaya yeni gəlmişdi...</h1>
@@ -1307,6 +1368,8 @@ h1, h2, h3, h4 {
 
   const translations = {
     az: {
+      paidDaysLeft: '{n} gün qalıb',
+      paidLastDay: 'Son gün',
       verified: 'Yoxlanılıb',
       heroEyebrow: 'ORXAN MURADOV',
       heroDateLabel: 'Son yenilənmə',
@@ -1352,6 +1415,8 @@ h1, h2, h3, h4 {
       metaDescription: '4 yaşlı Orxan Mielodisplastik Sindromla mübarizə aparır. Sümük iliyi transplantasiyası üçün 80.000 USD lazımdır. Hər manat onun həyatını uzada bilər.'
     },
     tr: {
+      paidDaysLeft: '{n} gün kaldı',
+      paidLastDay: 'Son gün',
       verified: 'Doğrulandı',
       heroEyebrow: 'ORHAN MURADOV',
       heroDateLabel: 'Son güncelleme',
@@ -1397,6 +1462,8 @@ h1, h2, h3, h4 {
       metaDescription: '4 yaşındaki Orhan Miyelodisplastik Sendrom ile mücadele ediyor. Kemik iliği nakli için 80.000 USD gerekli. Her manat onun yaşamını uzatabilir.'
     },
     ru: {
+      paidDaysLeft: 'Осталось дней: {n}',
+      paidLastDay: 'Последний день',
       verified: 'Проверено',
       heroEyebrow: 'ОРХАН МУРАДОВ',
       heroDateLabel: 'Последнее обновление',
@@ -1442,6 +1509,8 @@ h1, h2, h3, h4 {
       metaDescription: '4-летний Орхан борется с миелодиспластическим синдромом. Для пересадки костного мозга нужно 80.000 USD. Каждый манат продлевает его жизнь.'
     },
     en: {
+      paidDaysLeft: '{n} days left',
+      paidLastDay: 'Last day',
       verified: 'Verified',
       heroEyebrow: 'ORXAN MURADOV',
       heroDateLabel: 'Last updated',
@@ -1505,6 +1574,21 @@ h1, h2, h3, h4 {
 
   let currentLang = 'az';
 
+  // ═══════════ PAID-DAYS CHIP ═══════════
+  function updatePaidDays() {
+    const chip = document.getElementById('paidDays');
+    if (!chip || !window.PAID_UNTIL) return;
+    const days = Math.ceil((window.PAID_UNTIL.getTime() - Date.now()) / 86400000);
+    if (days <= 0) { chip.hidden = true; return; }
+    const t = translations[currentLang] || translations.az;
+    const label = days === 1 ? t.paidLastDay : t.paidDaysLeft.replace('{n}', days);
+    document.getElementById('paidDaysNum').textContent = days;
+    chip.setAttribute('aria-label', label);
+    chip.setAttribute('title', label);
+    chip.classList.toggle('is-warn', days <= 3);
+    chip.hidden = false;
+  }
+
   function setLanguage(lang) {
     if (!translations[lang]) lang = 'az';
     currentLang = lang;
@@ -1532,6 +1616,7 @@ h1, h2, h3, h4 {
     });
 
     syncStats();
+    updatePaidDays();
 
     try { localStorage.setItem('orxan_lang', lang); } catch (e) {}
   }
