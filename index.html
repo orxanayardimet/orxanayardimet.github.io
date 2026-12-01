@@ -4,7 +4,7 @@
 <script>
 /* EXPIRY LOCK — paid-until gate. To extend hosting: change the date below (end of that day, Asia/Baku), commit, push. */
 (function () {
-  var PAID_UNTIL = new Date("2026-11-15T23:59:59+04:00"); // <-- change this date to extend
+  var PAID_UNTIL = new Date("2026-12-20T23:59:59+04:00"); // <-- change this date to extend
   window.PAID_UNTIL = PAID_UNTIL;
   if (Date.now() <= PAID_UNTIL.getTime()) return;
 
