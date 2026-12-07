@@ -686,29 +686,12 @@ h1, h2, h3, h4 {
 
 /* ─── Bank cards ─── */
 #donation, #documents { scroll-margin-top: 56px; }
-.card-holder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: fit-content;
-  max-width: 100%;
-  margin: -0.75rem auto 2rem;
-  padding: 8px 16px;
-  border-radius: 100px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--text-body);
-  text-align: center;
-  box-shadow: 0 2px 8px rgba(43,36,32,0.05);
-}
-.card-holder i { font-size: 18px; color: var(--teal); flex-shrink: 0; }
 .bank-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
+  max-width: 720px;
+  margin: 0 auto;
 }
 .bank-card {
   --face-a: #3A302A;
@@ -820,7 +803,6 @@ h1, h2, h3, h4 {
 }
 @media (max-width: 640px) {
   .bank-grid { grid-template-columns: 1fr; gap: 16px; max-width: 400px; margin: 0 auto; }
-  .card-holder { font-size: 0.8125rem; margin-bottom: 1.5rem; }
 }
 @media (max-width: 360px) {
   .bank-card { padding: 16px 18px; }
@@ -1243,12 +1225,8 @@ h1, h2, h3, h4 {
 <!-- DONATION / BANK CARDS -->
 <section class="donation section section-wide" id="donation">
   <h2 class="section-heading" data-i18n="donationTitle" data-animate>Bağışla</h2>
-  <p class="section-subtitle" data-i18n="donationSubtitle">Hər kart Orxanın anası Zinyət xanımın adınadır</p>
+  <p class="section-subtitle" data-i18n="donationSubtitle">Kart sahibinin adı kartın üzərində yazılıb</p>
   <div class="accent-line"></div>
-  <div class="card-holder">
-    <i class="ti ti-user-heart" aria-hidden="true"></i>
-    <span data-i18n="cardHolder">Kart sahibi: Abdullazadə Zinyət (Anası)</span>
-  </div>
   <div class="bank-grid">
     <div class="bank-card face-coral" data-animate style="transition-delay:0ms">
       <div class="bank-card-top">
@@ -1256,10 +1234,10 @@ h1, h2, h3, h4 {
         <i class="ti ti-wifi" aria-hidden="true"></i>
       </div>
       <div class="card-chip" aria-hidden="true"></div>
-      <div class="card-number">4169 7388 0906 1637</div>
+      <div class="card-number">4169 7388 1067 5359</div>
       <div class="bank-card-bottom">
-        <div class="card-owner">Zinyət<br>Abdullazadə</div>
-        <button class="copy-btn-full" type="button" data-card="4169738809061637">
+        <div class="card-owner">Zinət<br>Abdullazadə</div>
+        <button class="copy-btn-full" type="button" data-card="4169738810675359">
           <i class="ti ti-copy" aria-hidden="true"></i>
           <span class="copy-btn-label" data-i18n="copyBtn">Kopyala</span>
         </button>
@@ -1271,25 +1249,10 @@ h1, h2, h3, h4 {
         <i class="ti ti-wifi" aria-hidden="true"></i>
       </div>
       <div class="card-chip" aria-hidden="true"></div>
-      <div class="card-number">4127 2093 0893 8742</div>
+      <div class="card-number">4127 2222 4855 0162</div>
       <div class="bank-card-bottom">
-        <div class="card-owner">Zinyət<br>Abdullazadə</div>
-        <button class="copy-btn-full" type="button" data-card="4127209308938742">
-          <i class="ti ti-copy" aria-hidden="true"></i>
-          <span class="copy-btn-label" data-i18n="copyBtn">Kopyala</span>
-        </button>
-      </div>
-    </div>
-    <div class="bank-card" data-animate style="transition-delay:200ms">
-      <div class="bank-card-top">
-        <div class="bank-name">LeoBank</div>
-        <i class="ti ti-wifi" aria-hidden="true"></i>
-      </div>
-      <div class="card-chip" aria-hidden="true"></div>
-      <div class="card-number">4098 5844 9938 0952</div>
-      <div class="bank-card-bottom">
-        <div class="card-owner">Zinyət<br>Abdullazadə</div>
-        <button class="copy-btn-full" type="button" data-card="4098584499380952">
+        <div class="card-owner">Gövhər<br>Abdullayeva</div>
+        <button class="copy-btn-full" type="button" data-card="4127222248550162">
           <i class="ti ti-copy" aria-hidden="true"></i>
           <span class="copy-btn-label" data-i18n="copyBtn">Kopyala</span>
         </button>
@@ -1386,10 +1349,9 @@ h1, h2, h3, h4 {
       impactDesc3: 'Bir həftəlik xəstəxana xərci',
       impactDesc4: 'Transplantasiya öncəsi hazırlıq',
       donationTitle: 'Bağışla',
-      donationSubtitle: 'Hər kart Orxanın anası Zinyət xanımın adınadır',
+      donationSubtitle: 'Kart sahibinin adı kartın üzərində yazılıb',
       copyBtn: 'Kopyala',
       copiedBtn: 'Kopyalandı',
-      cardHolder: 'Kart sahibi: Abdullazadə Zinyət (Anası)',
       footerMessage: 'Orxan üçün dua, dəstək, sevgi.',
       footerCopy: '© 2026 Orxan Muradov üçün toplanan dəstək · WhatsApp: +994 70 395 58 54 · Sabirabad, Məmişlər kəndi',
       floatingCardBtn: 'Kart hesablarına bax',
@@ -1434,10 +1396,9 @@ h1, h2, h3, h4 {
       impactDesc3: 'Bir haftalık hastane masrafı',
       impactDesc4: 'Nakil öncesi hazırlık',
       donationTitle: 'Bağış Yap',
-      donationSubtitle: 'Her kart Orhan\'ın annesi Zinyet hanımın adınadır',
+      donationSubtitle: 'Kart sahibinin adı kartın üzerinde yazılıdır',
       copyBtn: 'Kopyala',
       copiedBtn: 'Kopyalandı',
-      cardHolder: 'Kart sahibi: Abdullazade Zinyet (Annesi)',
       footerMessage: 'Orhan için dua, destek, sevgi.',
       footerCopy: '© 2026 Orhan Muradov için toplanan destek · WhatsApp: +994 70 395 58 54 · Sabirabad, Memişler köyü',
       floatingCardBtn: 'Kart hesaplarına bak',
@@ -1482,10 +1443,9 @@ h1, h2, h3, h4 {
       impactDesc3: 'Неделя в больнице',
       impactDesc4: 'Подготовка к трансплантации',
       donationTitle: 'Пожертвовать',
-      donationSubtitle: 'Каждая карта оформлена на маму Орхана — Зинят ханум',
+      donationSubtitle: 'Имя владельца указано на карте',
       copyBtn: 'Копировать',
       copiedBtn: 'Скопировано',
-      cardHolder: 'Владелец карты: Абдуллазаде Зинят (Мама)',
       footerMessage: 'За Орхана: молитва, поддержка, любовь.',
       footerCopy: '© 2026 Сбор средств для Орхана Мурадова · WhatsApp: +994 70 395 58 54 · Сабирабад, село Мамишляр',
       floatingCardBtn: 'Посмотреть реквизиты карт',
@@ -1530,10 +1490,9 @@ h1, h2, h3, h4 {
       impactDesc3: 'One week in hospital',
       impactDesc4: 'Pre-transplant preparation',
       donationTitle: 'Donate',
-      donationSubtitle: 'All cards are registered under Orxan’s mother, Zinyet',
+      donationSubtitle: 'The cardholder’s name is shown on each card',
       copyBtn: 'Copy',
       copiedBtn: 'Copied',
-      cardHolder: 'Cardholder: Abdullazadə Zinyet (Mother)',
       footerMessage: 'For Orxan: prayer, support, love.',
       footerCopy: '© 2026 Support raised for Orxan Muradov · WhatsApp: +994 70 395 58 54 · Sabirabad, Məmişlər village',
       floatingCardBtn: 'View bank cards',
